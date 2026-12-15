@@ -1,5 +1,5 @@
 import { products, type Product } from "@/lib/products";
-import { SITE_URL } from "@/lib/seo";
+import { CASE_PATH, SITE_URL, TEAM_PATH } from "@/lib/seo";
 
 /**
  * Builders for the plain-text site summaries consumed by LLMs and answer
@@ -65,9 +65,13 @@ export function buildLlmsTxt(): string {
   return [
     "# TermDX",
     "",
-    "> Terminal-native developer tools. No Electron wrappers, no context switching, no leaving the command line.",
+    "> TermDX is an independent engineering studio for product teams, agencies and founders who need extra engineering capacity.",
     "",
-    "TermDX (termdx.studio) is a software studio building AI products, developer tools, and modern software.",
+    "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
+    "",
+    "## Selected work",
+    "",
+    `- [Ghost.blog (EMP0)](${SITE_URL}${CASE_PATH}): Shivaraj moved AI content generation into background jobs with live progress and stage-level recovery.`,
     "",
     "## Products",
     "",
@@ -75,7 +79,8 @@ export function buildLlmsTxt(): string {
     "",
     "## Studio",
     "",
-    `- [Home](${SITE_URL}): product catalog, services, and studio newsletter signup.`,
+    `- [Home](${SITE_URL}): engineering services, case study, studio products and newsletter.`,
+    `- [Team](${SITE_URL}${TEAM_PATH}): Meet co-founders Shivaraj and Harsh, and Shashi in sales.`,
     "- Services: AI integrations (copilots, RAG, workflow automation), developer tools and internal platforms, custom software in TypeScript and Rust.",
     "- Book a call: https://cal.com/termdx.studio",
     "- Support: support@termdx.studio",
@@ -95,8 +100,10 @@ export function buildLlmsFullTxt(): string {
     "",
     "> Everything below is public marketing and documentation copy from termdx.studio, reformatted as plain text for retrieval.",
     "",
-    "TermDX (termdx.studio) is a software studio building AI products, developer tools, and modern software: AI integrations, developer tools and internal platforms, and custom software in TypeScript and Rust. Book a call: https://cal.com/termdx.studio. Support: support@termdx.studio.",
+    "TermDX is an independent engineering studio for product teams, agencies and founders who need extra engineering capacity. We build AI integrations, developer tools and internal platforms, and custom software in TypeScript and Rust. Book a call: https://cal.com/termdx.studio. Support: support@termdx.studio.",
     "",
+    `- [Team](${SITE_URL}${TEAM_PATH}): Meet co-founders Shivaraj and Harsh, and Shashi in sales.`,
+    `- [Ghost.blog (EMP0)](${SITE_URL}${CASE_PATH}): Shivaraj moved article generation out of Next.js requests into BullMQ workers. Redis holds stage checkpoints and WebSockets report progress to editors.`,
     ...products.flatMap((product) => ["", productFull(product)]),
     "",
   ].join("\n");

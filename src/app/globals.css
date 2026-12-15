@@ -1,57 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #fafaf8;
-  --color-surface: #ffffff;
-  --color-ink: #1b1d1f;
-  --color-muted: #5c6067;
-  /* Body prose sits one step darker than --color-muted. Sanchez is a
-     single-weight family, so colour is the only lever paragraphs have for
-     presence — this carries it (8.1:1 on --color-bg at 15–17px). */
-  --color-body: #4a4d53;
-  --color-faint: #9a9da3;
-  /* Neutral ladder anchored on #e4e2dd, stepping darker at the same interval
-     the previous #e7e5e0 family used. */
-  --color-line: #e4e2dd;
-  --color-line-strong: #d6d4cc;
-  --color-line-hover: #c6c4bc;
-  --color-accent: #0052c9;
-
-  --font-sans: var(--font-sanchez), Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-bg: #f7f8e9;
+  --color-surface: #fffef6;
+  --color-ink: #092f2a;
+  --color-muted: #385c54;
+  --color-body: #264c45;
+  --color-faint: #4b6a60;
+  --color-line: #b4c7b7;
+  --color-line-strong: #678377;
+  --color-line-hover: #385c54;
+  --color-accent: #085e51;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: Menlo, "Courier New", monospace;
 }
 
 :root {
-  /* Per-page configurable accent. Brand default is #0052c9; Relay overrides it
-     to its own violet in src/app/Relay/page.tsx. */
-  --td-accent: #0052c9;
+  --td-accent: #085e51;
+  --sky: #bdeee5;
+  --lime: #bafd66;
+  --ember: #ff572d;
+  --ink: #092f2a;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background: #fafaf8;
-  color: #1b1d1f;
+/* Let the browser handle section links and keyboard navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
+  background: var(--color-bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  /* #0052c9 at 15% over white — the accent's own tint, so selection reads as
-     brand rather than as a stray highlight. */
-  background: #d9e5f7;
+  background: #ffe556;
+  color: var(--ink);
 }
-
-/* One keyboard focus ring for the whole site, in the page's own accent.
-   Elements that opt out with outline-none (the email inputs) keep their
-   border-change focus style — the utility layer beats this rule. */
 :focus-visible {
-  outline: 2px solid var(--td-accent);
-  outline-offset: 2px;
+  outline: 3px solid #c9300a;
+  outline-offset: 4px;
+}
+button,
+summary {
+  cursor: pointer;
 }
 
 @keyframes td-blink {

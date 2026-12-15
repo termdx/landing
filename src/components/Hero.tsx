@@ -1,74 +1,138 @@
-import localFont from "next/font/local";
-import Reveal from "./motion/Reveal";
+"use client";
 
-// Self-hosted JetBrains Mono subset containing the block/half-block glyphs
-// the Google web subset omits — keeps the ASCII banner from falling back to a
-// mismatched system font (which caused overlapping rows).
-const bannerFont = localFont({
-  src: "../app/fonts/JetBrainsMono-Banner.woff2",
-  weight: "700",
-  display: "swap",
-});
+import ActionLink from "@/components/motion/ActionLink";
+import {
+  AnimatePresence,
+  m,
+  useAnimationControls,
+  useReducedMotion,
+} from "motion/react";
+import { gestures, raised, quick, spring } from "./motion/interactions";
+import { useState } from "react";
+import { Arrow, booking } from "./StudioLinks";
 
-const ASCII = `▄▄▄▄▄▄▄▄▄                   ▄▄▄▄▄▄   ▄▄▄   ▄▄▄
-▀▀▀███▀▀▀                   ███▀▀██▄ ████▄████
-  ███ ▄█▀█▄ ████▄ ███▄███▄ ███  ███  ▀█████▀
-   ███ ██▄█▀ ██ ▀▀ ██ ██ ██ ███  ███ ▄███████▄
-   ███ ▀█▄▄▄ ██    ██ ██ ██ ██████▀  ███▀ ▀███`;
+const phases = [
+  "Press start",
+  "Building",
+  "Testing",
+  "Deploying",
+  "Play again",
+];
 
 export default function Hero() {
+  const [phase, setPhase] = useState(0);
+  const running = phase > 0 && phase < 4;
+  const finished = phase === 4;
+
+  const reduced = useReducedMotion();
+  const pilot = useAnimationControls();
+
+  function ready() {
+    if (running || reduced) return;
+    void pilot.start({
+      y: [0, -9, 0],
+      transition: { duration: 0.32, ease: ["easeOut", "easeIn"] },
+    });
+  }
+
+  function play() {
+    pilot.set({ y: 0 });
+    setPhase(reduced && finished ? 0 : running || reduced ? 4 : 1);
+  }
+
   return (
-    <header className="mx-auto flex max-w-[1060px] flex-col items-center px-7 pb-[88px] pt-24 text-center">
-      {/* The ASCII banner is the visual identity but carries no words, so the
-          page would otherwise ship without an h1. Screen-reader and crawler
-          only — sighted readers get the banner. */}
-      <h1 className="sr-only">
-        TermDX: Sharp tools for sharp developers
-      </h1>
-      <Reveal immediate>
-        <pre
-          aria-hidden="true"
-          // Integer-pixel cell sizing (JetBrains Mono cell = 0.6em → 6px at 10px,
-          // 12px at 20px) keeps the block glyphs tiling seamlessly; a fractional
-          // size (e.g. 13px → 7.8px cells) produces anti-aliased seams and
-          // per-row horizontal drift. leading-none makes the half-blocks touch.
-          className={`${bannerFont.className} m-0 mb-[34px] select-none overflow-hidden text-[10px] leading-none text-ink sm:text-[20px]`}
+    <>
+      <section
+        className="launch"
+        aria-labelledby="launch-title"
+        data-state={finished ? "done" : running ? "run" : "idle"}
+      >
+        <span className="studio-label">Independent engineering studio</span>
+        <m.h1
+          id="launch-title"
+          initial={false}
+          animate={{ scale: finished ? [0.95, 1.025, 1] : 1 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
         >
-          {ASCII}
-        </pre>
-      </Reveal>
-
-      <Reveal immediate delay={0.18}>
-        <p className="m-0 mb-9 max-w-[520px] text-[17px] leading-[1.6] text-body text-pretty">
-          We&rsquo;re a software studio building AI products, developer tools,
-          and modern software.
-        </p>
-      </Reveal>
-
-      <Reveal immediate delay={0.26}>
-        <div className="flex flex-wrap justify-center gap-3">
-          {/* Filled = primary conversion; outlined = on-page browsing. The
-              second button used to promise a catalog and open GitHub — now it
-              goes where the label says. */}
-          <a
-            href="https://cal.com/termdx.studio"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-[7px] bg-ink px-[22px] py-[13px] text-sm text-bg transition-[background-color,color,transform] hover:bg-[color:var(--td-accent)] hover:text-white active:scale-[0.98]"
+          <span className="sr-only">Go live.</span>
+        </m.h1>
+        <m.button
+          {...gestures}
+          variants={raised}
+          className="arcade"
+          type="button"
+          onHoverStart={ready}
+          onFocus={(event) => {
+            if (event.currentTarget.matches(":focus-visible")) ready();
+          }}
+          onClick={play}
+          aria-label={
+            running ? phases[phase] + ". Skip to finish" : phases[phase]
+          }
+        >
+          <m.span
+            className="play-icon"
+            aria-hidden="true"
+            transition={spring}
+            variants={{
+              rest: { x: 0 },
+              highlight: { x: running ? 0 : 4 },
+              press: { x: 0, scale: 0.85 },
+            }}
+          />
+          <AnimatePresence mode="popLayout" initial={false}>
+            <m.span
+              key={phase}
+              initial={{ y: 5, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={quick}
+            >
+              {phases[phase]}
+            </m.span>
+          </AnimatePresence>
+        </m.button>
+        <span role="status" className="sr-only">
+          {finished ? "Shipped! Your release is live." : ""}
+        </span>
+        <div className="landscape" aria-hidden="true">
+          <i className="cloud" />
+          <i className="flag" />
+          <i className="collect" />
+          <i className="collect" />
+          <i className="collect" />
+          <div
+            className="runner"
+            onAnimationEnd={(event) => {
+              if (event.animationName === "cross-town") setPhase(4);
+            }}
           >
-            Book a Call
-          </a>
-          <a
-            href="#products"
-            className="group inline-flex items-center gap-2 rounded-[7px] border border-ink bg-surface px-[22px] py-[13px] text-sm text-ink transition-[background-color,color,transform] hover:bg-ink hover:text-bg active:scale-[0.98]"
-          >
-            Product catalog
-            <span className="transition-transform duration-200 group-hover:translate-y-0.5">
-              ↓
-            </span>
-          </a>
+            <div
+              className="jump"
+              onAnimationIteration={(event) => {
+                if (event.animationName === "jump")
+                  setPhase((step) => Math.min(step + 1, 4));
+              }}
+            >
+              <m.div className="pilot" animate={pilot} />
+            </div>
+          </div>
         </div>
-      </Reveal>
-    </header>
+      </section>
+      <section id="services" className="studio-wrap intro">
+        <h2>No devs to spare?</h2>
+        <p>
+          We take on the build so you can release a feature, deliver a client
+          project or launch your first product.
+        </p>
+        <ActionLink
+          className="text-link"
+          href={booking}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Plan a project <Arrow />
+        </ActionLink>
+      </section>
+    </>
   );
 }

@@ -1,10 +1,11 @@
-import Link from "next/link";
+import ActionLink from "@/components/motion/ActionLink";
 import type { CSSProperties } from "react";
 import { products } from "@/lib/products";
-import { askLinks, askPromptFor } from "@/lib/seo";
+import { CASE_PATH, TEAM_PATH, askLinks, askPromptFor } from "@/lib/seo";
 import { ChatGptIcon, ClaudeIcon, PerplexityIcon } from "./LlmIcons";
 
-const LINK = "text-[12.5px] text-muted transition-colors hover:text-ink";
+const LINK =
+  "inline-block text-[12.5px] text-muted transition-colors hover:text-ink";
 // Section titles speak in the body serif, not the terminal mono — the footer
 // is a signpost, not a shell session.
 const HEADING = "m-0 mb-3 text-[15px] text-ink";
@@ -34,10 +35,12 @@ export default function Footer({ currentSlug }: Props) {
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
           {/* Studio blurb — the one thing a footer can say that no nav can. */}
           <div>
-            <p className={HEADING}>TermDX</p>
+            <ActionLink className="studio-label" href="/">
+              TermDX ↑
+            </ActionLink>
             <p className="m-0 max-w-[220px] text-[12.5px] leading-[1.6] text-muted">
-              Sharp tools for sharp developers. Terminal-native, no Electron
-              wrappers.
+              An independent engineering studio for product teams, agencies and
+              founders.
             </p>
           </div>
 
@@ -49,12 +52,9 @@ export default function Footer({ currentSlug }: Props) {
             <ul className="m-0 flex list-none flex-col gap-2 p-0">
               {products.map((product) => (
                 <li key={product.slug} className="m-0 p-0">
-                  <Link
-                    href={`/${product.slug}`}
-                    className={LINK}
-                  >
+                  <ActionLink href={`/${product.slug}`} className={LINK}>
                     {product.name}
-                  </Link>
+                  </ActionLink>
                 </li>
               ))}
             </ul>
@@ -63,30 +63,43 @@ export default function Footer({ currentSlug }: Props) {
           <nav aria-label="Studio">
             <p className={HEADING}>Studio</p>
             <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              <li>
+                <ActionLink className={LINK} href={TEAM_PATH}>
+                  Team
+                </ActionLink>
+              </li>
+              <li>
+                <ActionLink className={LINK} href={CASE_PATH}>
+                  Case study
+                </ActionLink>
+              </li>
               <li className="m-0 p-0">
-                <a
+                <ActionLink
                   href="https://github.com/termdx"
                   target="_blank"
                   rel="noreferrer"
                   className={LINK}
                 >
                   GitHub
-                </a>
+                </ActionLink>
               </li>
               <li className="m-0 p-0">
-                <a href="mailto:support@termdx.studio" className={LINK}>
+                <ActionLink
+                  href="mailto:support@termdx.studio"
+                  className={LINK}
+                >
                   Support
-                </a>
+                </ActionLink>
               </li>
               <li className="m-0 p-0">
-                <a
+                <ActionLink
                   href="https://cal.com/termdx.studio"
                   target="_blank"
                   rel="noreferrer"
                   className={LINK}
                 >
                   Book a Call
-                </a>
+                </ActionLink>
               </li>
             </ul>
           </nav>
@@ -103,7 +116,7 @@ export default function Footer({ currentSlug }: Props) {
                 const Icon = ASK_ICONS[target.icon];
                 return (
                   <li key={target.label} className="m-0 p-0">
-                    <a
+                    <ActionLink
                       href={target.href}
                       target="_blank"
                       rel="noreferrer"
@@ -112,14 +125,14 @@ export default function Footer({ currentSlug }: Props) {
                     >
                       <Icon className="h-[15px] w-[15px] shrink-0 transition-colors group-hover:text-[color:var(--ask)]" />
                       Ask {target.label}
-                    </a>
+                    </ActionLink>
                   </li>
                 );
               })}
               <li className="m-0 p-0">
-                <Link href="/llms.txt" className={LINK}>
+                <ActionLink href="/llms.txt" className={LINK}>
                   llms.txt
-                </Link>
+                </ActionLink>
               </li>
             </ul>
           </nav>
@@ -136,18 +149,18 @@ export default function Footer({ currentSlug }: Props) {
             aria-label="Machine-readable site maps"
             className="flex flex-wrap gap-x-5 gap-y-2"
           >
-            <Link href="/sitemap.xml" className={LINK}>
+            <ActionLink href="/sitemap.xml" className={LINK}>
               Sitemap
-            </Link>
-            <Link href="/robots.txt" className={LINK}>
+            </ActionLink>
+            <ActionLink href="/robots.txt" className={LINK}>
               robots.txt
-            </Link>
-            <Link href="/llms.txt" className={LINK}>
+            </ActionLink>
+            <ActionLink href="/llms.txt" className={LINK}>
               llms.txt
-            </Link>
-            <Link href="/llms-full.txt" className={LINK}>
+            </ActionLink>
+            <ActionLink href="/llms-full.txt" className={LINK}>
               llms-full.txt
-            </Link>
+            </ActionLink>
           </nav>
         </div>
       </div>

@@ -1,28 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Sanchez, JetBrains_Mono } from "next/font/google";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { SITE_URL } from "@/lib/seo";
+import "lenis/dist/lenis.css";
 import "./globals.css";
-
-// Sanchez ships a single 400 face. Nothing set in --font-sans may carry a
-// weight utility: 500 would silently resolve back to 400, and 600+ would make
-// the browser synthesise a faux bold, which smears a slab's stems. Sans
-// hierarchy is built from size, colour, and tracking instead. Italic exists
-// upstream (add `style: ["normal", "italic"]`) but nothing uses it yet.
-const sanchez = Sanchez({
-  variable: "--font-sanchez",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
-});
+import "./studio.css";
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf8",
+  themeColor: "#bdeee5",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -32,15 +16,18 @@ export const metadata: Metadata = {
   // `template` lets product pages pass a plain string title and still get
   // the studio suffix — see productMetadata in lib/products.tsx.
   title: {
-    default: "TermDX: Sharp tools for sharp developers",
+    default: "TermDX — Independent engineering studio",
     template: "%s | TermDX",
   },
   description:
-    "Terminal-native developer tools. No Electron wrappers, no context switching, no leaving the command line. Your RAM sends its thanks.",
+    "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
   metadataBase: new URL(SITE_URL),
   applicationName: "TermDX",
   keywords: [
     "TermDX",
+    "software engineering studio",
+    "product development",
+    "engineering for agencies",
     "developer tools",
     "terminal",
     "CLI",
@@ -60,7 +47,7 @@ export const metadata: Metadata = {
   authors: [{ name: "TermDX" }],
   creator: "TermDX",
   publisher: "TermDX",
-  category: "Developer tools",
+  category: "Software engineering",
   // Stops iOS turning version numbers and command flags into phone links.
   formatDetection: {
     telephone: false,
@@ -80,9 +67,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "TermDX: Sharp tools for sharp developers",
+    title: "TermDX — Independent engineering studio",
     description:
-      "Terminal-native developer tools. No Electron wrappers, no context switching, no leaving the command line.",
+      "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
     url: "https://termdx.studio",
     siteName: "TermDX",
     locale: "en_US",
@@ -92,21 +79,21 @@ export const metadata: Metadata = {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "termdx.studio, the TermDX wordmark on the studio blue",
+        alt: "TermDX engineering studio. Go live with a pixel runner against a mint skyline.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TermDX: Sharp tools for sharp developers",
+    title: "TermDX — Independent engineering studio",
     description:
-      "Terminal-native developer tools. No Electron wrappers, no context switching, no leaving the command line.",
+      "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "termdx.studio, the TermDX wordmark on the studio blue",
+        alt: "TermDX engineering studio. Go live with a pixel runner against a mint skyline.",
       },
     ],
   },
@@ -126,7 +113,7 @@ const JSON_LD = {
       name: "TermDX",
       url: SITE_URL,
       description:
-        "A software studio building AI products, developer tools, and modern software.",
+        "TermDX is an independent engineering studio for product teams, agencies and founders who need extra engineering capacity.",
       logo: `${SITE_URL}/logo.png`,
       email: "support@termdx.studio",
       sameAs: ["https://github.com/termdx"],
@@ -175,14 +162,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sanchez.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className="h-full antialiased"
+      data-scroll-behavior="smooth"
     >
       <head>
         {/* Entrance animations start at opacity 0 and the FAQ panels at
             height 0. Without JS nothing would ever animate them in, so pin
             them open for that case. */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}[data-faq-panel]{height:auto!important;opacity:1!important}`}</style>
+          <style>{`.launch .arcade{visibility:hidden}[data-reveal]{opacity:1!important;transform:none!important}[data-faq-panel]{height:auto!important;opacity:1!important}`}</style>
         </noscript>
         {/* Discovery hint for assistants and crawlers that look for a
             plain-text site summary (the llmstxt.org convention). */}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useState, type FormEvent } from "react";
+import ButtonLabel from "./motion/ButtonLabel";
+import { buttonFeedback, fieldFeedback } from "./motion/interactions";
 import { AnimatePresence, m } from "motion/react";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -55,6 +57,7 @@ export default function NewsletterForm({
   if (status === "done") {
     return (
       <m.p
+        role="status"
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
@@ -83,7 +86,8 @@ export default function NewsletterForm({
       className="flex w-full max-w-[420px] flex-col gap-3"
     >
       <div className="flex flex-wrap items-center gap-3">
-        <input
+        <m.input
+          {...fieldFeedback}
           type="email"
           name="email"
           required
@@ -97,11 +101,12 @@ export default function NewsletterForm({
         <m.button
           type="submit"
           disabled={status === "sending"}
-          whileTap={{ scale: 0.97 }}
-          transition={{ duration: 0.12 }}
+          {...buttonFeedback}
           className="inline-flex items-center gap-2 rounded-[7px] bg-ink px-[22px] py-[13px] text-sm text-bg transition-colors hover:bg-[color:var(--td-accent)] hover:text-white disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : cta}
+          <ButtonLabel busy={status === "sending"} pending="Sending…">
+            {cta}
+          </ButtonLabel>
         </m.button>
       </div>
 

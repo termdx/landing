@@ -1,14 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Arrow } from "./StudioLinks";
+import ActionLink from "@/components/motion/ActionLink";
 import type { CSSProperties, ReactNode } from "react";
 import { Star } from "lucide-react";
-import FaqList from "./FaqList";
+import DisclosureList from "./DisclosureList";
 import FlowDiagram from "./FlowDiagram";
 import { StandupFigure } from "./StandupDigest";
 import Footer from "./Footer";
 import InstallTabs from "./InstallTabs";
 import NewsletterForm from "./NewsletterForm";
-import ProductNav from "./ProductNav";
+import Nav from "./Nav";
 import WaitlistButton from "./WaitlistButton";
 import Reveal from "./motion/Reveal";
 import type { Product } from "@/lib/products";
@@ -16,17 +17,9 @@ import { SITE_URL } from "@/lib/seo";
 
 type Props = {
   product: Product;
-  /**
-   * className from a next/font call in the route file. Headings only — body
-   * prose stays on Sanchez so a product page still reads as termdx.
-   */
-  displayFont: string;
 };
 
 const SHELL = "mx-auto max-w-[1060px] px-7";
-
-// Every filled/bordered CTA shares this, so a press reads the same everywhere.
-const PRESS = "transition-transform active:scale-[0.98]";
 
 function Prompt({ children }: { children: ReactNode }) {
   return (
@@ -36,10 +29,10 @@ function Prompt({ children }: { children: ReactNode }) {
   );
 }
 
-export default function ProductPage({ product, displayFont }: Props) {
+export default function ProductPage({ product }: Props) {
   // Per-page accent, the override globals.css documents.
   const accent = { "--td-accent": product.accent } as CSSProperties;
-  const heading = `${displayFont} m-0 font-medium tracking-[-0.02em]`;
+  const heading = `m-0 font-semibold tracking-[-0.045em]`;
   const canonical = `${SITE_URL}/${product.slug}`;
 
   // Machine-readable page summary for search and answer engines: what the
@@ -94,18 +87,18 @@ export default function ProductPage({ product, displayFont }: Props) {
   const jsonLdText = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
   return (
-    <div style={accent} className="flex min-h-full flex-1 flex-col">
+    <div style={accent} className="product-site flex min-h-full flex-1 flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdText }}
       />
-      <ProductNav />
+      <Nav current="products" />
 
       <main className="flex flex-1 flex-col">
       {/* Hero — animates on mount rather than on scroll, since it's already
           in view. Delays step the eye down the stack. */}
       <header
-        className={`${SHELL} flex flex-col items-center pb-[88px] pt-24 text-center`}
+        className="product-hero flex flex-col items-center text-center"
       >
         {/* Visible breadcrumb: internal linking for crawlers, orientation
             for readers, and it matches the page's own FAQ JSON-LD above. */}
@@ -114,44 +107,23 @@ export default function ProductPage({ product, displayFont }: Props) {
             aria-label="Breadcrumb"
             className="mb-7 font-mono text-[12.5px] text-faint"
           >
-            <Link href="/" className="transition-colors hover:text-ink">
+            <ActionLink href="/" className="inline-block transition-colors hover:text-ink">
               termdx
-            </Link>
+            </ActionLink>
             <span aria-hidden="true"> / </span>
             <span aria-current="page" className="text-muted">
               {product.slug.toLowerCase()}
             </span>
           </nav>
         </Reveal>
-        {/* Mark and name read as one lockup. The mark is sized just above the
-            heading's cap height so it leads without dwarfing it; a product
-            without one simply centres the name. */}
         <Reveal immediate>
-          {/* Tight gap on purpose: relay-logo.png carries ~16% transparent
-              padding on its right edge, so ~11px of optical space at 72px is
-              already baked in before this gap applies. */}
-          <div className="flex items-center justify-center gap-2 sm:gap-2.5">
-            {product.logo ? (
-              // Decorative: the h1 beside it already names the product.
-              <Image
-                src={product.logo}
-                alt=""
-                width={256}
-                height={256}
-                className="h-14 w-14 shrink-0 sm:h-[72px] sm:w-[72px]"
-                // Above the fold. `priority` is deprecated in Next 16; eager
-                // is the documented replacement.
-                loading="eager"
-              />
-            ) : null}
-            <h1
-              className={`${displayFont} m-0 text-[46px] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[60px]`}
-            >
-              {product.name}
-            </h1>
-          </div>
+          <h1
+            className="product-title"
+            style={{ backgroundImage: `url(/launch/${product.slug}.svg)` }}
+          >
+            <span className="sr-only">{product.name}</span>
+          </h1>
         </Reveal>
-
         {/* The tagline carries the hero alone — the long description moved
             down to the "What is …" section, where the question is actually
             asked. mb-9 was on that paragraph, so it moves up here. */}
@@ -167,15 +139,16 @@ export default function ProductPage({ product, displayFont }: Props) {
         <Reveal immediate delay={0.16}>
           <div className="flex flex-wrap justify-center gap-3">
             {product.repoUrl ? (
-              <a
+              <ActionLink
                 href={product.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={`${PRESS} inline-flex items-center gap-2 rounded-[7px] bg-ink px-[22px] py-[13px] text-sm text-bg hover:bg-[color:var(--td-accent)] hover:text-white`}
+                feedback="raised"
+                className="inline-flex items-center gap-2 rounded-[7px] bg-ink px-[22px] py-[13px] text-sm text-bg hover:bg-[color:var(--td-accent)] hover:text-white"
               >
                 <Star className="h-4 w-4" fill="currentColor" strokeWidth={0} />{" "}
                 on GitHub
-              </a>
+              </ActionLink>
             ) : null}
 
             {product.waitlist ? (
@@ -185,32 +158,31 @@ export default function ProductPage({ product, displayFont }: Props) {
                 variant={product.repoUrl ? "secondary" : "primary"}
               />
             ) : product.install ? (
-              <a
+              <ActionLink
                 href="#install"
-                className={`${PRESS} group inline-flex items-center gap-2 rounded-[7px] border border-ink bg-surface px-[22px] py-[13px] text-sm text-ink hover:bg-ink hover:text-bg`}
+                feedback="raised"
+                className="group inline-flex items-center gap-2 rounded-[7px] border border-ink bg-surface px-[22px] py-[13px] text-sm text-ink hover:bg-ink hover:text-bg"
               >
                 Install it{" "}
-                <span className="transition-transform group-hover:translate-y-0.5">
-                  ↓
-                </span>
-              </a>
+                <Arrow angle={90} />
+              </ActionLink>
             ) : null}
 
             {product.bookUrl ? (
-              <a
+              <ActionLink
                 href={product.bookUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={`${PRESS} group inline-flex items-center gap-2 rounded-[7px] border border-ink bg-surface px-[22px] py-[13px] text-sm text-ink hover:bg-ink hover:text-bg`}
+                feedback="raised"
+                className="group inline-flex items-center gap-2 rounded-[7px] border border-ink bg-surface px-[22px] py-[13px] text-sm text-ink hover:bg-ink hover:text-bg"
               >
                 Book a demo{" "}
-                <span className="transition-transform group-hover:translate-x-0.5">
-                  →
-                </span>
-              </a>
+                <Arrow angle={0} />
+              </ActionLink>
             ) : null}
           </div>
         </Reveal>
+        <div className="horizon" aria-hidden="true" />
       </header>
 
       {/* The product shot sits directly under the hero, which now carries only
@@ -358,7 +330,7 @@ export default function ProductPage({ product, displayFont }: Props) {
           </Reveal>
 
           <Reveal delay={0.06}>
-            <FaqList items={product.faq} />
+            <DisclosureList items={product.faq} />
           </Reveal>
         </div>
       </section>

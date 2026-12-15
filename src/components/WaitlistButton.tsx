@@ -1,6 +1,14 @@
 "use client";
 
 import { useCallback, useRef, useState, type FormEvent } from "react";
+import ButtonLabel from "./motion/ButtonLabel";
+import {
+  buttonFeedback,
+  fieldFeedback,
+  gestures,
+  raised,
+  quick,
+} from "./motion/interactions";
 import { AnimatePresence, m } from "motion/react";
 
 type Status = "idle" | "sending" | "done" | "error";
@@ -26,6 +34,7 @@ export default function WaitlistButton({
 }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const [visible, setVisible] = useState(false);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -36,6 +45,7 @@ export default function WaitlistButton({
     // showModal() (not the `open` attribute) is what gives us the backdrop,
     // focus trap, and Escape-to-close for free.
     dialog.current?.showModal();
+    setVisible(true);
   }, []);
 
   const submit = useCallback(
@@ -80,19 +90,37 @@ export default function WaitlistButton({
         ref={trigger}
         type="button"
         onClick={open}
-        whileTap={{ scale: 0.97 }}
-        transition={{ duration: 0.12 }}
+        {...gestures}
+        variants={raised}
         className={`inline-flex items-center gap-2 rounded-[7px] px-[22px] py-[13px] text-sm transition-colors ${TRIGGER[variant]}`}
       >
         Join Waitlist
       </m.button>
 
-      <dialog
+      <m.dialog
         ref={dialog}
+        data-lenis-prevent=""
+        initial={false}
+        variants={{
+          open: { opacity: 1, y: 0, scale: 1 },
+          closed: { opacity: 0, y: 12, scale: 0.98 },
+        }}
+        animate={visible ? "open" : "closed"}
+        transition={quick}
         aria-labelledby="waitlist-title"
-        onClose={() => trigger.current?.focus()}
+        onAnimationComplete={(state) => {
+          if (state === "closed" && !visible) dialog.current?.close();
+        }}
+        onCancel={(event) => {
+          event.preventDefault();
+          setVisible(false);
+        }}
+        onClose={() => {
+          setVisible(false);
+          trigger.current?.focus();
+        }}
         onClick={(event) => {
-          if (event.target === dialog.current) dialog.current?.close();
+          if (event.target === dialog.current) setVisible(false);
         }}
         className="m-auto w-[min(420px,calc(100vw-2rem))] rounded-xl border border-line bg-bg p-0 text-ink backdrop:bg-[rgba(27,29,31,0.35)] backdrop:backdrop-blur-[2px]"
       >
@@ -117,7 +145,10 @@ export default function WaitlistButton({
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col gap-4"
             >
-              <p className="m-0 flex items-center gap-2 text-sm text-[color:var(--td-accent)]">
+              <p
+                role="status"
+                className="m-0 flex items-center gap-2 text-sm text-[color:var(--td-accent)]"
+              >
                 <m.span
                   initial={{ scale: 0.4, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
@@ -132,17 +163,19 @@ export default function WaitlistButton({
                 </m.span>
                 You’re on the list.
               </p>
-              <button
+              <m.button
+                {...buttonFeedback}
                 type="button"
-                onClick={() => dialog.current?.close()}
+                onClick={() => setVisible(false)}
                 className="self-start rounded-[7px] border border-line-strong bg-surface px-[18px] py-2.5 text-sm text-ink transition-colors hover:border-ink"
               >
                 Close
-              </button>
+              </m.button>
             </m.div>
           ) : (
             <form onSubmit={submit} className="flex flex-col gap-3">
-              <input
+              <m.input
+                {...fieldFeedback}
                 type="email"
                 name="email"
                 required
@@ -174,24 +207,26 @@ export default function WaitlistButton({
                 <m.button
                   type="submit"
                   disabled={sending}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ duration: 0.12 }}
+                  {...buttonFeedback}
                   className="inline-flex items-center gap-2 rounded-[7px] bg-ink px-[22px] py-[13px] text-sm text-bg transition-colors hover:bg-[color:var(--td-accent)] hover:text-white disabled:opacity-60"
                 >
-                  {sending ? "Joining…" : "Join Waitlist"}
+                  <ButtonLabel busy={sending} pending="Joining…">
+                    Join Waitlist
+                  </ButtonLabel>
                 </m.button>
-                <button
+                <m.button
+                  {...buttonFeedback}
                   type="button"
-                  onClick={() => dialog.current?.close()}
+                  onClick={() => setVisible(false)}
                   className="text-[13px] text-muted transition-colors hover:text-ink"
                 >
                   Cancel
-                </button>
+                </m.button>
               </div>
             </form>
           )}
         </div>
-      </dialog>
+      </m.dialog>
     </>
   );
 }

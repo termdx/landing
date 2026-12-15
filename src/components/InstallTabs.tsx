@@ -7,8 +7,9 @@ import {
   useRef,
   useState,
 } from "react";
-import { AnimatePresence, m } from "motion/react";
-import { Check, Copy } from "lucide-react";
+import { spring } from "./motion/interactions";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { Check, Copy, X } from "lucide-react";
 import type { InstallOption } from "@/lib/products";
 
 type Props = {
@@ -22,14 +23,17 @@ const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function InstallTabs({ options, id = "install" }: Props) {
+  const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
+    "idle",
+  );
   const [indicator, setIndicator] = useState<{
     x: number;
     width: number;
   } | null>(null);
 
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyRequest = useRef(0);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const list = useRef<HTMLDivElement>(null);
 
@@ -55,17 +59,27 @@ export default function InstallTabs({ options, id = "install" }: Props) {
     return () => observer.disconnect();
   }, [active, options]);
 
+  useEffect(() => {
+    if (copyStatus === "idle") return;
+    const timer = setTimeout(() => setCopyStatus("idle"), 1600);
+    return () => clearTimeout(timer);
+  }, [copyStatus]);
+
   const select = useCallback((index: number) => {
+    copyRequest.current++;
     setActive(index);
-    setCopied(false);
+    setCopyStatus("idle");
   }, []);
 
-  const copy = useCallback(() => {
-    navigator.clipboard?.writeText(option.command);
-    setCopied(true);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 1600);
-  }, [option.command]);
+  const copy = async () => {
+    const request = ++copyRequest.current;
+    try {
+      await navigator.clipboard.writeText(option.command);
+      if (request === copyRequest.current) setCopyStatus("copied");
+    } catch {
+      if (request === copyRequest.current) setCopyStatus("error");
+    }
+  };
 
   // Arrow keys move between tabs, which is what a tablist is expected to do
   // once roving tabIndex takes the inactive tabs out of the tab order.
@@ -95,7 +109,11 @@ export default function InstallTabs({ options, id = "install" }: Props) {
         className="relative flex overflow-x-auto border-b border-line px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {options.map((candidate, index) => (
-          <button
+          <m.button
+            whileHover={{ y: -2 }}
+            whileFocus={{ y: -2 }}
+            whileTap={{ y: 1 }}
+            transition={spring}
             key={candidate.label}
             ref={(node) => {
               tabs.current[index] = node;
@@ -112,7 +130,7 @@ export default function InstallTabs({ options, id = "install" }: Props) {
             }`}
           >
             {candidate.label}
-          </button>
+          </m.button>
         ))}
 
         {indicator ? (
@@ -121,12 +139,7 @@ export default function InstallTabs({ options, id = "install" }: Props) {
             className="absolute bottom-0 left-0 h-[2px] rounded-full bg-[color:var(--td-accent)]"
             initial={false}
             animate={{ x: indicator.x, width: indicator.width }}
-            transition={{
-              type: "spring",
-              stiffness: 520,
-              damping: 42,
-              mass: 0.6,
-            }}
+            transition={reduced ? { duration: 0 } : { ...spring, damping: 42 }}
           />
         ) : null}
       </div>
@@ -167,20 +180,24 @@ export default function InstallTabs({ options, id = "install" }: Props) {
           type="button"
           onClick={copy}
           aria-label={`Copy command: ${option.command}`}
+          whileHover={{ scale: 1.1 }}
+          whileFocus={{ scale: 1.1 }}
           whileTap={{ scale: 0.88 }}
           transition={{ duration: 0.12 }}
           className="shrink-0 rounded-md p-1.5 text-faint transition-colors hover:bg-surface hover:text-ink"
         >
           <AnimatePresence mode="wait" initial={false}>
             <m.span
-              key={copied ? "copied" : "idle"}
+              key={copyStatus}
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.7 }}
               transition={{ duration: 0.13, ease: "easeOut" }}
               className="block"
             >
-              {copied ? (
+              {copyStatus === "error" ? (
+                <X className="h-4 w-4 text-[#b03212]" />
+              ) : copyStatus === "copied" ? (
                 <Check
                   className="h-4 w-4 text-[color:var(--td-accent)]"
                   strokeWidth={2}
@@ -195,7 +212,11 @@ export default function InstallTabs({ options, id = "install" }: Props) {
         {/* Outside the button: a live region has to exist before it changes,
             and text inside the button would leak into its accessible name. */}
         <span role="status" aria-live="polite" className="sr-only">
-          {copied ? "Copied" : ""}
+          {copyStatus === "copied"
+            ? "Copied"
+            : copyStatus === "error"
+              ? "Couldn’t copy. Select the command to copy it manually."
+              : ""}
         </span>
       </div>
     </div>

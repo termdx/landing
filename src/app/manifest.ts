@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TermDX: Sharp tools for sharp developers",
+    name: "TermDX — Independent engineering studio",
     short_name: "TermDX",
     description:
-      "Terminal-native developer tools. No Electron wrappers, no context switching, no leaving the command line.",
+      "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fafaf8",
-    theme_color: "#fafaf8",
+    background_color: "#bdeee5",
+    theme_color: "#bdeee5",
     icons: [
       {
         src: "/icon.png",

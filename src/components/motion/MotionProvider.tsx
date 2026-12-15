@@ -2,6 +2,7 @@
 
 import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 import type { ReactNode } from "react";
+import { useSmoothScroll } from "./useSmoothScroll";
 
 /**
  * Wraps the app once so every `m.*` element downstream can load its features.
@@ -18,6 +19,8 @@ import type { ReactNode } from "react";
  * wraps stay server components.
  */
 export default function MotionProvider({ children }: { children: ReactNode }) {
+  useSmoothScroll();
+
   return (
     <LazyMotion features={domAnimation} strict>
       {/* reducedMotion="user" drops transforms for anyone whose OS asks for

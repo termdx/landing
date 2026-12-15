@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 9" fill="#092f2a" shape-rendering="crispEdges">
+  <defs>
+    <path id="t" d="M0 0H8V1H5V9H3V1H0Z"/>
+    <path id="e" d="M0 0H6V1H2V4H5V5H2V8H6V9H0Z"/>
+  </defs>
+  <use href="#t"/>
+  <path d="M9 0H11V4H14V0H16V9H14V5H11V9H9Z"/>
+  <use href="#e" x="17"/>
+  <use href="#t" x="28"/>
+  <use href="#e" x="37"/>
+  <path fill-rule="evenodd" d="M44 1H45V0H50V1H51V9H49V6H46V9H44Z M46 1V5H49V1Z"/>
+  <path d="M52 0H54V1H55V2H56V1H57V0H59V9H57V3H56V5H55V3H54V9H52Z"/>
+  <path fill="#ff572d" d="M60 7H62V9H60Z"/>
+</svg>
