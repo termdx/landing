@@ -73,28 +73,12 @@ export const metadata: Metadata = {
     siteName: "TermDX",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "TermDX engineering studio. Go live with a pixel runner against a mint skyline.",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "TermDX — Independent engineering studio",
     description:
       "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "TermDX engineering studio. Go live with a pixel runner against a mint skyline.",
-      },
-    ],
   },
 };
 

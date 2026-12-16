@@ -582,12 +582,7 @@ export function productMetadata(product: Product): Metadata {
       // convention. ogImage stays the card artwork, not the share card.
     },
     twitter: {
-      // The root layout points twitter.images at the studio banner, and a
-      // child inherits it — so without this a product page would share its
-      // own og:image but the studio's twitter:image. opengraph-image only
-      // emits og: tags, hence naming the same file again here rather than
-      // shipping a duplicate twitter-image.png per route. metadataBase makes
-      // it absolute.
+      // Use the product's own share card for X. metadataBase makes it absolute.
       title,
       description,
       images: [`/${product.slug}/opengraph-image.png`],
