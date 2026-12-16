@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, m, useScroll } from "motion/react";
+import { useScrollMotion } from "./motion/useSmoothScroll";
 import ActionLink from "./motion/ActionLink";
 import { buttonFeedback, quick, spring } from "./motion/interactions";
 import { booking } from "./StudioLinks";
@@ -24,7 +25,7 @@ export default function Nav({
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const { scrollYProgress } = useScroll();
+  const showProgress = useScrollMotion();
 
   useEffect(() => {
     if (!open) return;
@@ -183,12 +184,20 @@ export default function Nav({
             </AnimatePresence>
           </nav>
         </div>
-        <m.div
-          className="nav-progress"
-          aria-hidden="true"
-          style={{ scaleX: scrollYProgress }}
-        />
+        {showProgress && <ScrollProgress />}
       </header>
     </div>
+  );
+}
+
+// Only mount the scroll observer when the progress animation is in use.
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  return (
+    <m.div
+      className="nav-progress"
+      aria-hidden="true"
+      style={{ scaleX: scrollYProgress }}
+    />
   );
 }

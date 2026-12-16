@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Lenis from "lenis";
 
 function enableWheelSmoothing() {
@@ -64,21 +64,28 @@ function enableWheelSmoothing() {
   };
 }
 
+// A phone can report a secondary fine pointer when a mouse is connected.
+// Keep touch-first devices on native scrolling, including in landscape.
+const scrollMedia =
+  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+function subscribe(onChange: () => void) {
+  const media = window.matchMedia(scrollMedia);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+export function useScrollMotion() {
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(scrollMedia).matches,
+    () => false,
+  );
+}
+
 export function useSmoothScroll() {
+  const enabled = useScrollMotion();
   useEffect(() => {
-    const media = window.matchMedia(
-      "(any-pointer: fine) and (prefers-reduced-motion: no-preference)",
-    );
-    let disable: (() => void) | undefined;
-    function sync() {
-      disable?.();
-      disable = media.matches ? enableWheelSmoothing() : undefined;
-    }
-    sync();
-    media.addEventListener("change", sync);
-    return () => {
-      media.removeEventListener("change", sync);
-      disable?.();
-    };
-  }, []);
+    if (enabled) return enableWheelSmoothing();
+  }, [enabled]);
 }

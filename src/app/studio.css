@@ -204,9 +204,10 @@
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
+/* Keep the page height stable as mobile browser controls slide away. */
 .launch {
   min-height: calc(100vh - var(--studio-nav-height));
-  min-height: calc(100dvh - var(--studio-nav-height));
+  min-height: calc(100svh - var(--studio-nav-height));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -221,10 +222,10 @@
   margin-top: auto;
 }
 .launch h1 {
-  width: min(61.46%, 980px, 92dvh);
+  width: min(61.46%, 980px, 92svh);
   aspect-ratio: 50/9;
   background: url(/launch/go.svg) center/contain no-repeat;
-  margin: min(1.65vw, 27px) auto min(3vw, 4dvh, 48px);
+  margin: min(1.65vw, 27px) auto min(3vw, 4svh, 48px);
 }
 .launch[data-state="done"] h1 {
   background-image: url(/launch/shipped.svg);
@@ -307,9 +308,9 @@
   position: relative;
   z-index: -1;
   flex: none;
-  width: min(100%, 210dvh);
+  width: min(100%, 210svh);
   aspect-ratio: 360/100;
-  margin-top: max(-8.5vw, -17.85dvh);
+  margin-top: max(-8.5vw, -17.85svh);
 }
 /* Continue the skyline beyond the play area on extra-wide displays. */
 .landscape::before {
@@ -635,7 +636,7 @@
 }
 .studio-contact {
   min-height: calc(100vh - var(--studio-nav-height));
-  min-height: calc(100dvh - var(--studio-nav-height));
+  min-height: calc(100svh - var(--studio-nav-height));
   display: flex;
   flex-direction: column;
   background: var(--sky);
@@ -646,10 +647,10 @@
   justify-content: space-between;
   align-items: center;
   margin-block: auto;
-  padding-block: clamp(16px, 4dvh, 64px);
+  padding-block: clamp(16px, 4svh, 64px);
 }
 .studio-contact h2 {
-  font-size: clamp(3rem, min(7.5vw, 12.5dvh), 8rem);
+  font-size: clamp(3rem, min(7.5vw, 12.5svh), 8rem);
   line-height: 0.95;
 }
 .horizon {
@@ -661,16 +662,16 @@
 }
 .studio-contact .horizon {
   flex: none;
-  height: min(17.78vw, 38dvh);
+  height: min(17.78vw, 38svh);
   margin-top: 0;
   background-size: auto 100%;
   background-repeat: repeat-x;
 }
 .studio-contact .horizon::before {
-  width: min(6%, 12.8dvh);
+  width: min(6%, 12.8svh);
 }
 .studio-contact .horizon::after {
-  width: min(3.2%, 6.84dvh);
+  width: min(3.2%, 6.84svh);
 }
 .horizon::before,
 .horizon::after {
@@ -924,7 +925,7 @@
   .launch h1 {
     position: relative;
     width: 88.5%;
-    margin: min(24px, 4dvh) auto min(18vw, 9dvh, 80px);
+    margin: min(24px, 4svh) auto min(18vw, 9svh, 80px);
   }
   .launch::before,
   .launch::after {
@@ -949,7 +950,7 @@
   }
   .landscape {
     aspect-ratio: 195/100;
-    margin-top: min(4dvh, 34px);
+    margin-top: min(4svh, 34px);
     --travel: 473.485%;
     --hop: -54%;
     --start: 10.77%;
@@ -1099,13 +1100,13 @@
 }
 @media (max-width: 760px), (max-width: 1024px) and (max-aspect-ratio: 3/4) {
   .studio-contact .horizon {
-    height: min(32vw, 38dvh);
+    height: min(32vw, 38svh);
   }
   .studio-contact .horizon::before {
-    width: min(12%, 14.25dvh);
+    width: min(12%, 14.25svh);
   }
   .studio-contact .horizon::after {
-    width: min(6%, 7.125dvh);
+    width: min(6%, 7.125svh);
   }
 }
 @media (max-width: 360px) {
@@ -1126,16 +1127,16 @@
     font-size: 14px;
   }
   .studio-contact h2 {
-    font-size: clamp(2rem, 10dvh, 3.25rem);
+    font-size: clamp(2rem, 10svh, 3.25rem);
   }
   .studio-contact .horizon {
-    height: min(32vw, 28dvh);
+    height: min(32vw, 28svh);
   }
   .studio-contact .horizon::before {
-    width: min(12%, 10.5dvh);
+    width: min(12%, 10.5svh);
   }
   .studio-contact .horizon::after {
-    width: min(6%, 5.25dvh);
+    width: min(6%, 5.25svh);
   }
   .studio-contact p {
     margin-block: 0 1em;
@@ -1148,6 +1149,6 @@
     gap: 4%;
   }
   .studio-contact h2 {
-    font-size: min(7vw, 11dvh);
+    font-size: min(7vw, 11svh);
   }
 }
