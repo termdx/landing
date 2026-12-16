@@ -92,23 +92,11 @@ export default function Nav({
             aria-label="TermDX home"
             onClick={() => setOpen(false)}
           >
-            <m.span
-              className="nav-pilot"
-              aria-hidden="true"
-              variants={{
-                rest: { y: 0 },
-                highlight: {
-                  y: [0, -6, 0],
-                  transition: { duration: 0.32, ease: ["easeOut", "easeIn"] },
-                },
-                press: { y: 2 },
-              }}
-            />
             <Image
-              src="/wordmark.png"
-              alt="termdx.studio"
-              width={353}
-              height={39}
+              src="/logo.png"
+              alt="TermDX"
+              width={1224}
+              height={288}
               loading="eager"
               unoptimized
               className="studio-mark"

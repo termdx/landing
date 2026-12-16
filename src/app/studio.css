@@ -54,18 +54,15 @@
 }
 .nav-brand {
   justify-self: start;
+  width: clamp(153px, 14.5vw, 204px);
+  max-width: 100%;
+  min-height: 44px;
   transform-origin: left center;
 }
-.nav-pilot {
-  width: clamp(32px, 2.85vw, 44px);
-  aspect-ratio: 1;
-  background: url(/launch/pilot.svg) center / contain no-repeat;
-}
 .studio-mark {
-  width: clamp(140px, 12vw, 184px);
+  width: 100%;
   height: auto;
-  filter: brightness(0) saturate(100%) invert(14%) sepia(42%) saturate(701%)
-    hue-rotate(120deg) brightness(90%);
+  image-rendering: pixelated;
 }
 .nav-links {
   gap: clamp(14px, 1.7vw, 30px);
@@ -119,20 +116,14 @@
   }
   .studio-nav .studio-wrap {
     width: min(92%, 100% - 24px);
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     gap: clamp(8px, 2.5vw, 20px);
   }
   .studio-nav .nav-links {
     display: none;
   }
-  .studio-mark {
-    width: clamp(104px, 32vw, 160px);
-  }
-  .nav-pilot {
-    width: clamp(24px, 7.8vw, 34px);
-  }
-  .studio-nav .nav-brand {
-    gap: 0.42em;
+  .nav-brand {
+    width: clamp(128px, 40vw, 170px);
   }
   .nav-book {
     font-size: clamp(0.6875rem, 2.95vw, 0.8125rem);
@@ -175,11 +166,6 @@
     outline-offset: -3px;
   }
 }
-@media (max-width: 359px) {
-  .nav-pilot {
-    display: none;
-  }
-}
 @media (max-height: 550px) {
   :root {
     --studio-nav-height: 56px;
@@ -187,8 +173,8 @@
   .nav-book {
     min-height: 34px;
   }
-  .nav-pilot {
-    max-width: 30px;
+  .nav-brand {
+    width: 153px;
   }
   .nav-panel a {
     min-height: 46px;
