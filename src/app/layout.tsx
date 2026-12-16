@@ -113,7 +113,8 @@ const JSON_LD = {
       url: SITE_URL,
       description:
         "TermDX is an independent engineering studio for product teams, agencies and founders who need extra engineering capacity.",
-      logo: `${SITE_URL}/logo.png`,
+      // Square mark: search engines crop logos to a square.
+      logo: `${SITE_URL}/icon.png`,
       email: "support@termdx.studio",
       sameAs: ["https://github.com/termdx"],
     },
