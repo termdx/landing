@@ -23,9 +23,9 @@
   --ink: #092f2a;
 }
 
-/* Let the browser handle section links and keyboard navigation. */
+/* Only enhance anchor navigation while desktop wheel smoothing is active. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html.lenis {
     scroll-behavior: smooth;
   }
 }

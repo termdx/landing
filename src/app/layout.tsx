@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { SITE_URL } from "@/lib/seo";
-import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./studio.css";
 
