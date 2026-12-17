@@ -12,13 +12,13 @@ const founders = [
     name: "Shivaraj",
     persona: "Doctor Doom",
     art: "doom",
-    role: "Decides what we build, runs the resources on every project and engineers the products.",
+    role: "Plans the build",
   },
   {
     name: "Harsh",
     persona: "Batman",
     art: "bat",
-    role: "Builds what we plan, and says early when an architecture choice isn’t the right one.",
+    role: "Builds it right",
   },
 ];
 
@@ -30,18 +30,7 @@ export default function StudioScene() {
       <h1>
         <span className="sr-only">The team.</span>
       </h1>
-      <p>
-        Shashi handles your first call. From scope to launch, you work
-        directly with Shivaraj and Harsh, the engineers building your MVP.
-      </p>
-      <dl className="team-roles">
-        {founders.map(({ name, role }) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>Co-founder. {role}</dd>
-          </div>
-        ))}
-      </dl>
+      <p>Small team, big steps.</p>
       <m.button
         className="team-light"
         type="button"
@@ -64,11 +53,11 @@ export default function StudioScene() {
       </m.button>
       <div className="team-scene">
         <div className="team-desk">
-          {founders.map(({ name, persona, art }) => (
+          {founders.map(({ name, persona, art, role }) => (
             <section className={`player ${art}`} key={name}>
               <div className="player-tag">
                 <h2>{name}</h2>
-                <span>Co-founder</span>
+                <span>{role}</span>
               </div>
               <div
                 className="cameo"
