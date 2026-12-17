@@ -633,26 +633,56 @@
   padding: 0;
 }
 .checks li {
-  display: flex;
-  gap: 1em;
-  padding-block: 1.1em;
+  display: grid;
+  grid-template-columns: 2.6em auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.1em;
+  padding-block: 1.4em;
   border-bottom: 1px solid var(--color-line-strong);
 }
 .checks li:first-child {
-  padding-top: 0;
+  padding-top: 0.2em;
 }
 .checks .step-number {
-  font: 500 0.75em/2.4 var(--font-mono);
-  width: 2.2em;
-  flex: none;
+  font: 500 0.85em/1 var(--font-mono);
 }
 .checks h3,
 .price-cards h3 {
   font-size: 1.35em;
 }
-.checks p {
+.checks li p {
   font-size: 0.85em;
-  margin-top: 0.4em;
+  margin-top: 0.3em;
+}
+.checks-mark {
+  text-decoration: underline var(--lime);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none;
+}
+/* Pixel icon tiles, in the same style as the product cartridges. */
+.check-tile {
+  display: grid;
+  place-items: center;
+  width: 3.6em;
+  aspect-ratio: 1;
+  border: 0.12em solid var(--ink);
+  box-shadow: 0.2em 0.2em var(--ink);
+}
+.check-tile svg {
+  width: 68%;
+}
+.check-done {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  aspect-ratio: 1;
+  background: var(--lime);
+  border: 0.1em solid var(--ink);
+  box-shadow: 0 0.2em var(--ink);
+}
+.check-done svg {
+  width: 72%;
 }
 .price-cards {
   display: grid;
@@ -1105,6 +1135,19 @@
   }
   .cartridge {
     width: 2.95em;
+  }
+  .checks li {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    column-gap: 0.75em;
+  }
+  .checks .step-number {
+    font-size: 0.7em;
+  }
+  .check-tile {
+    width: 2.8em;
+  }
+  .check-done {
+    width: 1.8em;
   }
   .studio-contact .studio-wrap {
     gap: 12px;
