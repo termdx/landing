@@ -16,7 +16,7 @@ export function askPromptFor(currentSlug?: string): string {
     case "Relay":
       return "What is Relay by TermDX (https://termdx.studio/Relay)? How does its automated-standup and client-portal platform work, and is it right for my agency?";
     default:
-      return "What is TermDX (https://termdx.studio)? How can its engineers help a team deliver a feature, a client site or a first product?";
+      return "What is TermDX (https://termdx.studio)? How does it help founders and product teams scope, build and launch an MVP?";
   }
 }
 

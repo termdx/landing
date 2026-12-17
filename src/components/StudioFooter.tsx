@@ -8,16 +8,13 @@ export default function StudioFooter() {
     <>
       <section className="studio-contact" id="contact">
         <div className="studio-wrap">
-          <h2>
-            What’s waiting
-            <br /> to ship?
-          </h2>
+          <h2>What’s the idea?</h2>
           <div>
             <p>
-              Bring a brief, a deadline or a tricky engineering problem. We’ll
-              work out what to build first.
+              Bring the idea, a rough sketch or a deadline. We’ll scope the MVP,
+              give you a fixed price and launch it checked.
             </p>
-            <Call>Book a project call</Call>
+            <Call>Book a scope call</Call>
           </div>
         </div>
         <div className="horizon" aria-hidden="true" />
@@ -28,8 +25,9 @@ export default function StudioFooter() {
             support@termdx.studio <Arrow />
           </ActionLink>
           <nav aria-label="Studio">
-            <ActionLink href={CASE_PATH}>Case study</ActionLink>
-            <ActionLink href="/#approach">How we work</ActionLink>
+            <ActionLink href={CASE_PATH}>Work</ActionLink>
+            <ActionLink href="/#approach">How it works</ActionLink>
+            <ActionLink href="/#pricing">Pricing</ActionLink>
             <ActionLink href="/#products">Products</ActionLink>
             <ActionLink href={TEAM_PATH}>Team</ActionLink>
             <ActionLink href="https://github.com/termdx">GitHub</ActionLink>

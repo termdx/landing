@@ -8,7 +8,7 @@ import "./team.css";
 
 const title = "Meet the team";
 const description =
-  "Meet TermDX co-founders Shivaraj and Harsh, and Shashi in sales. See how the studio works with you from the first brief to launch.";
+  "Meet the two engineers who’ll scope, build and launch your MVP, and Shashi, who handles your first call.";
 
 export const metadata: Metadata = {
   title,

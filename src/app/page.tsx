@@ -3,6 +3,8 @@ import Hero from "@/components/Hero";
 import CaseStudy from "@/components/CaseStudy";
 import Products from "@/components/Products";
 import Services from "@/components/Services";
+import Checks from "@/components/Checks";
+import Pricing from "@/components/Pricing";
 import Projects from "@/components/Projects";
 import StudioFooter from "@/components/StudioFooter";
 
@@ -13,8 +15,10 @@ export default function Home() {
       <main>
         <Hero />
         <Projects />
-        <CaseStudy />
         <Services />
+        <Checks />
+        <Pricing />
+        <CaseStudy />
         <Products />
       </main>
       <StudioFooter />

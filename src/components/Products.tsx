@@ -16,7 +16,10 @@ export default function Products() {
     <section className="studio-wrap studio-split studio-tools" id="products">
       <div>
         <span className="studio-label">Studio products</span>
-        <h2>Built in-house.</h2>
+        <h2>We ship our own products too.</h2>
+        <p className="section-intro">
+          The same scope, build and launch process runs our own tools.
+        </p>
       </div>
       <div>
         {tools.map(([name, detail]) => (

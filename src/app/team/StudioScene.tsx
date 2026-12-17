@@ -8,8 +8,18 @@ import SalesCall from "./SalesCall";
 import Monitors from "./Monitors";
 
 const founders = [
-  { name: "Shivaraj", persona: "Doctor Doom", art: "doom" },
-  { name: "Harsh", persona: "Batman", art: "bat" },
+  {
+    name: "Shivaraj",
+    persona: "Doctor Doom",
+    art: "doom",
+    role: "Decides what we build, runs the resources on every project and engineers the products.",
+  },
+  {
+    name: "Harsh",
+    persona: "Batman",
+    art: "bat",
+    role: "Builds what we plan, and says early when an architecture choice isn’t the right one.",
+  },
 ];
 
 export default function StudioScene() {
@@ -21,9 +31,17 @@ export default function StudioScene() {
         <span className="sr-only">The team.</span>
       </h1>
       <p>
-        Shashi handles sales. You’ll work directly with Shivaraj and Harsh to
-        build and launch your project.
+        Shashi handles your first call. From scope to launch, you work
+        directly with Shivaraj and Harsh, the engineers building your MVP.
       </p>
+      <dl className="team-roles">
+        {founders.map(({ name, role }) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>Co-founder. {role}</dd>
+          </div>
+        ))}
+      </dl>
       <m.button
         className="team-light"
         type="button"
