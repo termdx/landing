@@ -19,7 +19,9 @@ type Props = {
   product: Product;
 };
 
-const SHELL = "mx-auto max-w-[1060px] px-7";
+// The studio's own wrap, so content edges line up with the nav on phones and
+// tablets; capped at the 1004px reading measure on wide screens.
+const SHELL = "studio-wrap max-w-[1004px]";
 
 function Prompt({ children }: { children: ReactNode }) {
   return (
@@ -193,9 +195,10 @@ export default function ProductPage({ product }: Props) {
           rounded corners. A closed card suits the rest of the site anyway,
           where every surface is a crisp bordered panel. */}
       {product.screenshot ? (
-        // Deliberately wider than SHELL's 1060px prose measure: this is a
+        // Deliberately wider than SHELL's 1004px prose measure: this is a
         // dense app UI, and at the text width its labels stop being legible.
-        <div className="mx-auto max-w-[1400px] px-7 pb-[76px]">
+        // It takes the full studio wrap, so its edges meet the nav's.
+        <div className="studio-wrap pb-[76px]">
           <Reveal immediate delay={0.24}>
             {/* overflow-hidden clips the shot to the same radius, so all four
                 corners round together rather than the image squaring them off. */}
@@ -209,7 +212,7 @@ export default function ProductPage({ product }: Props) {
                 // candidate. `priority` is deprecated in Next 16; eager is
                 // the documented replacement.
                 loading="eager"
-                sizes="(max-width: 1400px) 100vw, 1400px"
+                sizes="(max-width: 1574px) 92vw, 1440px"
                 className="block h-auto w-full rounded-xl border border-line"
               />
             </div>

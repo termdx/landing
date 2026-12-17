@@ -110,31 +110,26 @@
 #mobile-nav {
   display: none;
 }
-@media (width < 960px) {
-  :root {
-    --studio-nav-height: 68px;
-  }
+/* Six links plus the CTA need about 1140px before they stop crowding each
+   other, so the menu collapses below that (Nav.tsx matches this width). The
+   bar keeps the page's own .studio-wrap, so the logo and the menu bars line
+   up with the content edges below. */
+@media (width < 1140px) {
   .studio-nav .studio-wrap {
-    width: min(92%, 100% - 24px);
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: clamp(8px, 2.5vw, 20px);
   }
   .studio-nav .nav-links {
     display: none;
   }
-  .nav-brand {
-    width: clamp(128px, 40vw, 170px);
-  }
-  .nav-book {
-    font-size: clamp(0.6875rem, 2.95vw, 0.8125rem);
-    padding-inline: 0.8em;
-    min-height: 36px;
-  }
   .nav-toggle {
     display: grid;
     place-items: center;
     width: 42px;
     height: 42px;
+    /* The bars are 22px inside a 42px target: let the target hang into the
+       gutter so the bars, not the box, meet the content edge. */
+    margin-right: -10px;
   }
   .nav-toggle span {
     grid-area: 1/1;
@@ -150,7 +145,8 @@
   .nav-panel {
     max-height: calc(100dvh - var(--studio-nav-height));
     overflow-y: auto;
-    padding-inline: 5%;
+    /* Same gutter as .studio-wrap (91.5%, or 89% at 760px and below). */
+    padding-inline: 4.25%;
     background: var(--color-bg);
     border-bottom: 3px solid var(--ink);
     box-shadow: 0 5px #092f2a25;
@@ -164,6 +160,24 @@
   }
   .nav-panel a:focus-visible {
     outline-offset: -3px;
+  }
+}
+@media (width < 960px) {
+  :root {
+    --studio-nav-height: 68px;
+  }
+  .nav-brand {
+    width: clamp(128px, 40vw, 170px);
+  }
+  .nav-book {
+    font-size: clamp(0.6875rem, 2.95vw, 0.8125rem);
+    padding-inline: 0.8em;
+    min-height: 36px;
+  }
+}
+@media (width <= 760px) {
+  .nav-panel {
+    padding-inline: 5.5%;
   }
 }
 @media (max-height: 550px) {
@@ -547,6 +561,7 @@
 }
 .approach {
   border: 0;
+  --step-size: clamp(1.3rem, 2vw, 2.25rem);
 }
 .process-row,
 .studio-tools a {
@@ -561,7 +576,7 @@
 .approach button {
   width: 100%;
   text-align: left;
-  font-size: clamp(1.3rem, 2vw, 2.25rem);
+  font-size: var(--step-size);
   letter-spacing: -0.04em;
   font-weight: 500;
   line-height: 1.15;
@@ -571,8 +586,10 @@
   margin-left: auto;
   flex: none;
 }
+/* Indent the answer to the title: the step number is 2em at 0.6em (1.2) plus
+   a 1em gap, all in the button's font size. */
 .process-row p {
-  margin: 0 0 1.35em 3em;
+  margin: 0 0 1.35em calc(var(--step-size) * 2.2);
 }
 .approach button:is(:hover, :focus-visible) .process-icon,
 .studio-tools a:is(:hover, :focus-visible) .studio-arrow {
@@ -585,7 +602,9 @@
 .studio-tools h3 {
   font-size: 1.35em;
 }
-.studio-tools p {
+/* Scoped to the product rows so the section intro keeps .section-intro's
+   size and spacing, matching the Checks section. */
+.studio-tools a p {
   font-size: 0.85em;
   margin-top: 0.3em;
 }
@@ -623,6 +642,11 @@
 /* Checks and pricing */
 .projects + .approach {
   border-top: 2px solid;
+}
+/* The dark case-study band already closes the section above; a divider right
+   under it reads as a 2px ledge. */
+.feature + .studio-split {
+  border-top: 0;
 }
 .section-intro {
   margin-top: 1em;
@@ -802,6 +826,17 @@
   border-top: 1px solid var(--color-line-strong);
   padding-top: 2em;
   font-size: 0.78rem;
+}
+/* Bigger tap targets without moving anything: the padding reaches into the
+   surrounding space and the negative margin hands it back. The nav's half
+   row-gap keeps neighbouring rows from overlapping. */
+.studio-footer nav a {
+  padding-block: 0.375em;
+  margin-block: -0.375em;
+}
+.fine-print a {
+  padding-block: 15px;
+  margin-block: -15px;
 }
 .studio-footer form :is(input, button),
 .product-site form :is(input, button) {

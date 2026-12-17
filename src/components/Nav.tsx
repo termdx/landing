@@ -39,7 +39,8 @@ export default function Nav({
       setOpen(false);
       toggle.current?.focus();
     }
-    const desktop = window.matchMedia("(min-width: 960px)");
+    // Keep in step with the collapse breakpoint in studio.css.
+    const desktop = window.matchMedia("(min-width: 1140px)");
     const close = () => setOpen(false);
     desktop.addEventListener("change", close);
     document.addEventListener("pointerdown", dismissOutside);

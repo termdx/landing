@@ -266,6 +266,7 @@
   }
 }
 .sales-call {
+  --tag-inset: clamp(8px, 1.5vw, 20px);
   position: absolute;
   right: 0;
   bottom: 0;
@@ -275,8 +276,29 @@
   width: 100%;
   display: block;
 }
+/* Shashi stands against the right edge of the screen and his tag is wider
+   than he is, so a centred tag runs off-screen. Pin it to the right instead,
+   and keep the pointer over his head (the centre of this box). */
+.sales-call .player-tag {
+  left: auto;
+  right: var(--tag-inset);
+  translate: none;
+}
+.sales-call .player-tag::after {
+  left: auto;
+  right: calc(var(--desk-width) * 28 / 240 - var(--tag-inset) - 9px);
+}
 .sales-call .player-tag span {
   color: #ffb770;
+}
+/* Below 1024px three one-line tags no longer fit between the heads: wrap each
+   role onto two lines ("TAKES YOUR / FIRST CALL"). 11.5ch holds ten
+   characters plus their letter-spacing. */
+@media (width < 1024px) {
+  .player-tag span {
+    max-width: 11.5ch;
+    margin-inline: auto;
+  }
 }
 .work-screen {
   position: absolute;
@@ -508,16 +530,18 @@
   .bat .player-tag {
     margin-left: -7vw;
   }
-  .sales-call .player-tag {
-    margin-left: -2vw;
-  }
   .doom .player-tag::after {
     margin-left: -3vw;
   }
   .bat .player-tag::after {
     margin-left: 7vw;
   }
-  .sales-call .player-tag::after {
-    margin-left: 2vw;
+}
+@media (max-width: 360px) {
+  .player-tag {
+    padding-inline: 0.4em;
+  }
+  .player-tag span {
+    font-size: 0.56rem;
   }
 }

@@ -12,7 +12,12 @@
   --color-line-hover: #385c54;
   --color-accent: #085e51;
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono: Menlo, "Courier New", monospace;
+  /* No "Courier New": Windows renders it as a thin serif, and Android
+     aliases it to its serif typewriter face (Cutive Mono). Everything after
+     Menlo is a sans mono with the same feel. */
+  --font-mono:
+    Menlo, ui-monospace, "SF Mono", Consolas, "DejaVu Sans Mono",
+    "Liberation Mono", "Roboto Mono", monospace;
 }
 
 :root {

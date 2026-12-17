@@ -4,8 +4,10 @@ import { products } from "@/lib/products";
 import { CASE_PATH, TEAM_PATH, askLinks, askPromptFor } from "@/lib/seo";
 import { ChatGptIcon, ClaudeIcon, PerplexityIcon } from "./LlmIcons";
 
+// py-1/-my-1 grows the tap area into the 8px gap between links without
+// moving anything.
 const LINK =
-  "inline-block text-[12.5px] text-muted transition-colors hover:text-ink";
+  "inline-block py-1 -my-1 text-[12.5px] text-muted transition-colors hover:text-ink";
 // Section titles speak in the body serif, not the terminal mono — the footer
 // is a signpost, not a shell session.
 const HEADING = "m-0 mb-3 text-[15px] text-ink";
@@ -31,11 +33,11 @@ export default function Footer({ currentSlug }: Props) {
 
   return (
     <footer className="mt-auto border-t border-line">
-      <div className="mx-auto max-w-[1060px] px-7 pb-8 pt-10">
+      <div className="studio-wrap max-w-[1004px] pb-8 pt-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
           {/* Studio blurb — the one thing a footer can say that no nav can. */}
           <div>
-            <ActionLink className="studio-label" href="/">
+            <ActionLink className="studio-label inline-block py-2 -my-2" href="/">
               TermDX ↑
             </ActionLink>
             <p className="m-0 max-w-[220px] text-[12.5px] leading-[1.6] text-muted">
@@ -121,7 +123,7 @@ export default function Footer({ currentSlug }: Props) {
                       target="_blank"
                       rel="noreferrer"
                       style={{ "--ask": target.color } as CSSProperties}
-                      className="group inline-flex items-center gap-2 text-[12.5px] text-muted transition-colors hover:text-[color:var(--ask)]"
+                      className="group inline-flex items-center gap-2 py-[5px] -my-[5px] text-[12.5px] text-muted transition-colors hover:text-[color:var(--ask)]"
                     >
                       <Icon className="h-[15px] w-[15px] shrink-0 transition-colors group-hover:text-[color:var(--ask)]" />
                       Ask {target.label}

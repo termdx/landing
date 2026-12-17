@@ -32,24 +32,50 @@ function Node({ node }: { node: FlowNode }) {
   );
 }
 
-/** One left-to-right run of nodes. Wraps rather than scrolling on a phone. */
-function Chain({ nodes }: { nodes: FlowNode[] }) {
+function Arrow() {
+  return (
+    <ArrowRight
+      aria-hidden="true"
+      className="h-4 w-4 shrink-0 text-line-hover"
+      strokeWidth={1.75}
+    />
+  );
+}
+
+/** One left-to-right run of nodes. Wraps rather than scrolling on a phone.
+    In branch rows each arrow travels with the node it points at, so a wrap
+    never strands an arrow at the end of a line. Spine rows keep loose
+    arrows: there a wrapped node must start flush left, where the trunk
+    below drops at 26px. */
+function Chain({ nodes, bound }: { nodes: FlowNode[]; bound?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
-      {nodes.map((node, index) => (
-        <Fragment key={node.label}>
-          {index > 0 ? (
-            <ArrowRight
-              aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-line-hover"
-              strokeWidth={1.75}
-            />
-          ) : null}
-          <Node node={node} />
-        </Fragment>
-      ))}
+      {nodes.map((node, index) =>
+        index === 0 ? (
+          <Node key={node.label} node={node} />
+        ) : bound ? (
+          <span key={node.label} className="flex items-center gap-x-3">
+            <Arrow />
+            <Node node={node} />
+          </span>
+        ) : (
+          <Fragment key={node.label}>
+            <Arrow />
+            <Node node={node} />
+          </Fragment>
+        ),
+      )}
     </div>
   );
+}
+
+/** Where a branch row's first line sits: the row's py-2.5 (10px) plus half
+    the first node. Node sets every size explicitly (1px borders, py-2.5, a
+    13.5px label at leading-tight and, with a detail, mt-1 plus an 11.5px line
+    at leading-tight), so its height never depends on the font. */
+function turnHeight(first: FlowNode) {
+  const node = 2 + 20 + 13.5 * 1.25 + (first.detail ? 4 + 11.5 * 1.25 : 0);
+  return 10 + node / 2;
 }
 
 /** Vertical hop between rows. 52px wide so its line lands on x = 26px, which
@@ -94,13 +120,18 @@ export default function FlowDiagram({ flow }: { flow: Flow }) {
             <div className="ml-[26px] flex flex-col">
               {branches.map((row, index) => (
                 <div key={row.nodes[0].label} className="flex items-stretch">
-                  {/* ├ / └ elbow: the top half turns into the row, the bottom
-                      half carries the trunk on to the next branch. */}
+                  {/* ├ / └ elbow: the top part turns into the row, the rest
+                      carries the trunk on to the next branch. The turn meets
+                      the first line, not the row's middle: when a chain wraps
+                      on a phone the middle lands on a later node. */}
                   <div
                     aria-hidden="true"
                     className="flex w-[38px] shrink-0 flex-col"
                   >
-                    <span className="flex-1 rounded-bl-[6px] border-b border-l border-line-strong" />
+                    <span
+                      className="shrink-0 rounded-bl-[6px] border-b border-l border-line-strong"
+                      style={{ height: turnHeight(row.nodes[0]) }}
+                    />
                     <span
                       className={`flex-1 ${
                         index < branches.length - 1
@@ -111,7 +142,7 @@ export default function FlowDiagram({ flow }: { flow: Flow }) {
                   </div>
                   <div className="py-2.5 pl-2">
                     <Reveal delay={0.2 + index * 0.1}>
-                      <Chain nodes={row.nodes} />
+                      <Chain nodes={row.nodes} bound />
                     </Reveal>
                   </div>
                 </div>
