@@ -2,16 +2,16 @@ import DisclosureList from "./DisclosureList";
 
 const steps = [
   [
-    "Pick the first release",
-    "Bring the brief, the designs or a feature that keeps slipping. Together we’ll decide what users should be able to do on day one, what can wait and how to tell when the release is ready.",
+    "Scope the MVP",
+    "Bring the idea, however rough. Within two weeks of your first invoice clearing, we agree what’s in the MVP and what waits, map the screens, pick the stack and list the risks. You get a written plan and a fixed price for the build. The scope fee comes off the build if you go ahead.",
   ],
   [
-    "Try the work as we build",
-    "Review a working version with the engineers building it. You can test the flow in context, flag gaps and make decisions while changes are still small.",
+    "Build it with us",
+    "You try a working version every week with the engineers building it. Flag gaps and make calls while changes are still small.",
   ],
   [
-    "Launch and take over",
-    "We test the release and help you put it live. Your team gets the code, setup notes and a walkthrough so you can make the next change yourself.",
+    "Check, launch, hand over",
+    "Before launch we run the UI, security and analytics checks, then help you go live. You get the code, setup notes and a walkthrough, so your next hire can pick it up.",
   ],
 ];
 
@@ -19,8 +19,8 @@ export default function Services() {
   return (
     <section className="studio-wrap studio-split approach" id="approach">
       <div>
-        <span className="studio-label">Approach</span>
-        <h2>How we work.</h2>
+        <span className="studio-label">How it works</span>
+        <h2>Scope, build, launch.</h2>
       </div>
       <DisclosureList
         appearance="approach"

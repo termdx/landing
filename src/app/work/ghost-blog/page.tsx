@@ -54,6 +54,31 @@ export default function GhostBlog() {
                     the background and sends editors an update when a stage
                     changes.
                   </p>
+                  <dl className="story-summary">
+                    <div>
+                      <dt>Problem</dt>
+                      <dd>
+                        Article generation timed out midway, and the browser
+                        checked status more than 10 times a second.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>What we built</dt>
+                      <dd>
+                        A background pipeline that saves each stage and sends
+                        editors live updates.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Result</dt>
+                      <dd>
+                        A Vercel SaaS template became a real SaaS product with
+                        paying users. Long AI calls now finish after the
+                        request ends, editors see progress live, and failed
+                        jobs resume from the last saved stage.
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
                 <div className="ghost-art" aria-hidden="true" />
               </div>

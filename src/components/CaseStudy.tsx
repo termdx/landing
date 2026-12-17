@@ -27,7 +27,9 @@ export default function CaseStudy() {
           <h2>Live progress for AI drafts.</h2>
           <p>
             Ghost.blog now generates articles in the background and sends
-            updates to editors as each stage changes.
+            updates to editors as each stage changes. Failed jobs pick up from
+            the last saved stage. We turned their Vercel SaaS template into a
+            real product with paying users.
           </p>
           <span className="text-link">
             Read the case study <Arrow angle={0} />

@@ -7,22 +7,16 @@ import { Call } from "./StudioLinks";
 
 const projects = [
   {
-    name: "Product teams",
-    title: "Ship that backlogged feature.",
-    body: "Your engineers are booked. We work in your stack, build the feature, test it with your team and get it into customers’ hands.",
-    action: "Discuss a feature",
-  },
-  {
-    name: "Agencies",
-    title: "Hit your client’s launch date.",
-    body: "Bring the approved designs. We build the responsive site, connect the CMS and show your client how to publish updates.",
-    action: "Bring a brief",
-  },
-  {
     name: "Founders",
-    title: "Put a first version in users’ hands.",
-    body: "Start with the one task your customers need to finish. We build that flow end to end so you can learn from real users before hiring a team.",
-    action: "Plan a launch",
+    title: "Turn your idea into an MVP people use.",
+    body: "No tech team? No problem. We start with a paid scope that turns your idea into a clear plan and a fixed build price. Then we build it, check it and launch it, so you learn from real users before you hire.",
+    action: "Scope my MVP",
+  },
+  {
+    name: "Product teams",
+    title: "Launch the new product your roadmap keeps pushing back.",
+    body: "Your engineers are booked on the core product. We scope the new idea with you, build it in your stack and ship it with UI, security and analytics checks your team can trust.",
+    action: "Scope the release",
   },
 ];
 

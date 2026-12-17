@@ -10,9 +10,10 @@ import { booking } from "./StudioLinks";
 import { CASE_PATH, TEAM_PATH } from "@/lib/seo";
 
 const links = [
-  { label: "Services", href: "/#services" },
-  { label: "Studio work", href: CASE_PATH },
-  { label: "Approach", href: "/#approach" },
+  { label: "What we do", href: "/#services" },
+  { label: "Work", href: CASE_PATH },
+  { label: "How it works", href: "/#approach" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "Products", href: "/#products" },
   { label: "Team", href: TEAM_PATH },
 ];
@@ -113,7 +114,7 @@ export default function Nav({
             rel="noreferrer"
             onClick={() => setOpen(false)}
           >
-            Book a call
+            Book a scope call
             <m.svg
               aria-hidden="true"
               viewBox="0 0 9 9"

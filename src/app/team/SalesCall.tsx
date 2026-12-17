@@ -4,7 +4,7 @@ export default function SalesCall() {
     <section className="sales-call">
       <div className="player-tag">
         <h2>Shashi</h2>
-        <span>Sales</span>
+        <span>Takes your first call</span>
       </div>
       <svg
         role="img"

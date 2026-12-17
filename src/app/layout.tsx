@@ -15,18 +15,18 @@ export const metadata: Metadata = {
   // `template` lets product pages pass a plain string title and still get
   // the studio suffix — see productMetadata in lib/products.tsx.
   title: {
-    default: "TermDX — Independent engineering studio",
+    default: "TermDX: scope and launch your MVP",
     template: "%s | TermDX",
   },
   description:
-    "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
+    "TermDX helps founders and product teams turn an idea into a scoped MVP, then build and launch it with UI, security and analytics checked from day one.",
   metadataBase: new URL(SITE_URL),
   applicationName: "TermDX",
   keywords: [
     "TermDX",
     "software engineering studio",
     "product development",
-    "engineering for agencies",
+    "MVP development",
     "developer tools",
     "terminal",
     "CLI",
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "TermDX — Independent engineering studio",
+    title: "TermDX: scope and launch your MVP",
     description:
-      "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
+      "TermDX helps founders and product teams turn an idea into a scoped MVP, then build and launch it with UI, security and analytics checked from day one.",
     url: "https://termdx.studio",
     siteName: "TermDX",
     locale: "en_US",
@@ -76,9 +76,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TermDX — Independent engineering studio",
+    title: "TermDX: scope and launch your MVP",
     description:
-      "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
+      "TermDX helps founders and product teams turn an idea into a scoped MVP, then build and launch it with UI, security and analytics checked from day one.",
   },
 };
 
@@ -96,7 +96,7 @@ const JSON_LD = {
       name: "TermDX",
       url: SITE_URL,
       description:
-        "TermDX is an independent engineering studio for product teams, agencies and founders who need extra engineering capacity.",
+        "TermDX is a studio that helps founders and product teams scope their idea, then build and launch the MVP with UI, security and analytics checks included.",
       // Square mark: search engines crop logos to a square.
       logo: `${SITE_URL}/icon.png`,
       email: "support@termdx.studio",

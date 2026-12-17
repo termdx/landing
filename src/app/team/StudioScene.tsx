@@ -8,8 +8,18 @@ import SalesCall from "./SalesCall";
 import Monitors from "./Monitors";
 
 const founders = [
-  { name: "Shivaraj", persona: "Doctor Doom", art: "doom" },
-  { name: "Harsh", persona: "Batman", art: "bat" },
+  {
+    name: "Shivaraj",
+    persona: "Doctor Doom",
+    art: "doom",
+    role: "Plans the build",
+  },
+  {
+    name: "Harsh",
+    persona: "Batman",
+    art: "bat",
+    role: "Builds it right",
+  },
 ];
 
 export default function StudioScene() {
@@ -20,10 +30,7 @@ export default function StudioScene() {
       <h1>
         <span className="sr-only">The team.</span>
       </h1>
-      <p>
-        Shashi handles sales. You’ll work directly with Shivaraj and Harsh to
-        build and launch your project.
-      </p>
+      <p>Small team, big steps.</p>
       <m.button
         className="team-light"
         type="button"
@@ -46,11 +53,11 @@ export default function StudioScene() {
       </m.button>
       <div className="team-scene">
         <div className="team-desk">
-          {founders.map(({ name, persona, art }) => (
+          {founders.map(({ name, persona, art, role }) => (
             <section className={`player ${art}`} key={name}>
               <div className="player-tag">
                 <h2>{name}</h2>
-                <span>Co-founder</span>
+                <span>{role}</span>
               </div>
               <div
                 className="cameo"

@@ -47,7 +47,7 @@ export default function Hero() {
         aria-labelledby="launch-title"
         data-state={finished ? "done" : running ? "run" : "idle"}
       >
-        <span className="studio-label">Independent engineering studio</span>
+        <span className="studio-label">Idea to MVP, checked and live</span>
         <m.h1
           id="launch-title"
           initial={false}
@@ -119,10 +119,10 @@ export default function Hero() {
         </div>
       </section>
       <section id="services" className="studio-wrap intro">
-        <h2>No devs to spare?</h2>
+        <h2>Got an idea worth shipping?</h2>
         <p>
-          We take on the build so you can release a feature, deliver a client
-          project or launch your first product.
+          We help you cut it down to the MVP that matters, then build and
+          launch it with UI, security and analytics checked before day one.
         </p>
         <ActionLink
           className="text-link"
@@ -130,7 +130,7 @@ export default function Hero() {
           target="_blank"
           rel="noreferrer"
         >
-          Plan a project <Arrow />
+          Start with a scope <Arrow />
         </ActionLink>
       </section>
     </>

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "TermDX — Independent engineering studio",
     short_name: "TermDX",
     description:
-      "Short on engineers? TermDX helps product teams ship features, agencies deliver client sites and founders launch their first product.",
+      "TermDX helps founders and product teams turn an idea into a scoped MVP, then build and launch it with UI, security and analytics checked from day one.",
     start_url: "/",
     display: "standalone",
     background_color: "#bdeee5",
