@@ -401,7 +401,7 @@ export const products: Product[] = [
     description:
       "Automate your daily standups. Relay sits in the background turning every commit, PR, and message into a knowledge base that answers your clients, feeds your analytics, and powers an AI chat on your own domain.",
     // Commercial and closed-source: no repo to link, a call to book instead.
-    bookUrl: "https://cal.com/termdx.studio",
+    bookUrl: "https://cal.com/termdx/intro",
     logo: "/relay-logo.png",
     accent: "#7C5CFF",
     prompt: "relay up",
