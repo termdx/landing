@@ -1,7 +1,7 @@
 import ActionLink, { Arrow } from "./motion/ActionLink";
 
 export { Arrow };
-export const booking = "https://cal.com/termdx.studio";
+export const booking = "https://cal.com/termdx/intro";
 
 export function Call({ children }: { children: React.ReactNode }) {
   return (

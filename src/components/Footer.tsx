@@ -95,7 +95,7 @@ export default function Footer({ currentSlug }: Props) {
               </li>
               <li className="m-0 p-0">
                 <ActionLink
-                  href="https://cal.com/termdx.studio"
+                  href="https://cal.com/termdx/intro"
                   target="_blank"
                   rel="noreferrer"
                   className={LINK}
